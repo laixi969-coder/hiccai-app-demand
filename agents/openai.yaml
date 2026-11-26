@@ -1,4 +1,4 @@
 interface:
   display_name: "App 需求验证"
-  short_description: "从真实搜索、商店竞品、用户评论和付费证据评估一个 App 想法"
+  short_description: "从公开讨论和各国商店评价寻找未满足的需求，也可验证具体 App 想法"
   default_prompt: "用 $app-demand-research 调研这个 App 想法，给我竞品、用户痛点、付费证据和立项建议。"

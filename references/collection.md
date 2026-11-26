@@ -2,6 +2,20 @@
 
 脚本使用 Python 3.9 及以上的标准库，可从任意工作目录运行。把下面示例中的 `<技能目录>` 替换为当前 Skill 的实际目录。数据写到本次调研的工作目录。文件名可自行指定，分地区和批次留存即可。
 
+## 公开帖子与跨区商店采样
+
+1. 选几个目标人群常用的 Reddit 社区，也可从 r/SomebodyMakeThis 找线索。可在公开网页搜索中试 `site:reddit.com/r/社区名 "how do you" 任务词`、`"I have to manually"` 或产品名加具体抱怨。逐篇阅读公开原文和对话，区分楼主、使用者、开发者自荐及反例。从回复的分享菜单或日期链接取得固定链接；搜索摘要仅用于定位。遇到无法查看的讨论，改找可打开的原帖，记录该来源缺失。
+2. 下例用同一款产品分别读取美国、英国和日本商店，地区可换成对应的两字母代码（英国为 `gb`）。已知产品可直接用 ID；未知产品先在相应市场用 `search` 查任务词。在各地区分别存文件、分别计数，保留实际可得条数和查询时间。
+
+~~~sh
+for region in us gb jp; do
+  python3 '<技能目录>/scripts/app_store.py' reviews --country "$region" --app-id 1303222868 --limit 50 --out "work/paprika-$region.json"
+done
+~~~
+
+3. 在苹果样本中查找相关措辞，随后读整条评价、好评和不同意见，核对与 Reddit 用户描述的关系。引用苹果返回的具体评论页及评价 ID、日期和版本。近期 RSS 会翻页，原条目可用标题、ID 和采集日期辨认；提供可核验的单条链接时优先用它。报告用简短原句或转述，公开分享时无须附上整批评论或用户档案。
+4. 此方式的「零费用」指额外数据接口费。公开网页阅读与接入 Reddit 官方 Data API 是两种访问方式。持续用 API 获取数据时，按用途另查审批、OAuth 和收费条件；默认流程使用公开可见的资料。[Reddit 开发者访问说明](https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data)
+
 ## 采集中文搜索联想
 
 ~~~sh
